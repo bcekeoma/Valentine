@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+
+<style>
+:root{
+  --pink:#ff4d8d;
+  --bg:#f7c6d9;
+  --card:#ffffff;
+  --text:#1a1a1a;
+}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.card{
+  width:min(720px,92vw);
+  background:var(--card);
+  border-radius:18px;
+  padding:28px 22px 22px;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  text-align:center;
+}
+
+/* DOG MEME (YES ONLY) */
+.dog-wrap{
+  position:relative;
+  width:140px;
+  margin:0 auto 10px;
+}
+
+.dog{
+  width:140px;
+  border-radius:16px;
+  box-shadow:0 10px 18px rgba(0,0,0,.18);
+  animation:dogBob 3.2s ease-in-out infinite;
+}
+
+@keyframes dogBob{
+  0%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-6px) scale(1.05)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+/* Blink overlay */
+.blink{
+  position:absolute;
+  top:45%;
+  left:10%;
+  width:80%;
+  height:16%;
+  background:#000;
+  border-radius:50%;
+  opacity:0;
+  animation:blink 6s infinite;
+  pointer-events:none;
+}
+
+@keyframes blink{
+  0%,92%,100%{opacity:0}
+  94%,96%{opacity:.15}
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  bottom:10px;
+  font-size:18px;
+  color:var(--pink);
+  animation:floatUp 3.5s linear infinite;
+}
+
+.heart:nth-child(3){left:20%;animation-delay:0s}
+.heart:nth-child(4){left:50%;animation-delay:1s}
+.heart:nth-child(5){left:80%;animation-delay:2s}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateY(-90px) scale(1.4);opacity:0}
+}
+
+h1{
+  margin:10px 0 18px;
+  font-size:clamp(22px,3.5vw,34px);
+  color:var(--text);
+}
+
+.btn-row{
+  position:relative;
+  height:86px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+}
+
+button{
+  border:0;
+  border-radius:999px;
+  padding:14px 28px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#yes{
+  background:var(--pink);
+  color:#fff;
+  font-weight:700;
+}
+
+#no{
+  position:absolute;
+  left:58%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:transparent;
+  font-weight:600;
+}
+
+.note{
+  margin-top:10px;
+  font-size:13px;
+  opacity:.75;
+}
+
+.gif{
+  width:min(420px,86%);
+  border-radius:14px;
+  box-shadow:0 10px 20px rgba(0,0,0,.12);
+  margin:0 auto;
+  display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <!-- FIRST SCREEN ONLY -->
+  <div style="font-size:52px">🐱💖</div>
+
+  <h1><span id="name">Trinity Whiting</span>, will you be my valentine?</h1>
+
+  <div class="btn-row" id="arena">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="note">“No” seems a bit shy 💜</div>
+</div>
+
+<script>
+const RECIPIENT_NAME="Trinity Whiting";
+document.getElementById("name").textContent=RECIPIENT_NAME;
+
+const noBtn=document.getElementById("no");
+const arena=document.getElementById("arena");
+const card=document.getElementById("card");
+
+function moveNo(){
+  const a=arena.getBoundingClientRect();
+  const b=noBtn.getBoundingClientRect();
+  noBtn.style.left=Math.random()*(a.width-b.width)+"px";
+  noBtn.style.top=Math.random()*(a.height-b.height)+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("touchstart",e=>{e.preventDefault();moveNo()});
+
+document.getElementById("yes").addEventListener("click",()=>{
+  card.innerHTML=`
+    <div class="dog-wrap">
+      <img
+        src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif"
+        class="dog"
+        alt="cute dog meme"
+      >
+      <div class="blink"></div>
+      <div class="heart">💖</div>
+      <div class="heart">💖</div>
+      <div class="heart">💖</div>
+    </div>
+
+    <h1>${RECIPIENT_NAME}, will you be my valentine?</h1>
+    <h2>YAY! 🎉</h2>
+
+    <img
+      class="gif"
+      src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+      alt="kiss blowing"
+    >
+
+    <div class="note">made with love</div>
+  `;
+});
+</script>
+
+</body>
+</html>
